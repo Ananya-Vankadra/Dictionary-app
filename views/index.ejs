@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionary</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="/favicon.png" type="image/png">
+</head>
+<body>
+   
+    <div class="parent-container">
+        <div clsss="heading">
+            <h1 class="app-title">SearchWord</h1>
+        </div>
+         <% if (!data && !error) { %>
+                <p class="empty-state">search for a word to see its definition </p>
+            <% } %>
+        <form action="/search" method="get" class="form">
+        <div class="form">
+            <div class="search-container">
+                <!-- <label for="name">Enter a word</label> -->
+                <input type="text" class="search-input" name="word" id="name" placeholder="Enter a word..." required />
+                <button type="submit" class ="submit-btn">
+                    <img src="/search-heart.svg" alt="search">
+            </button>
+            </div>
+        </div>
+        </form>
+        <div>
+        <% if (error) { %>
+            <p>No definition found for "<%= word %>". Try another word.</p>
+            
+        <% } else if (data) { %>
+            <h1><%= data.word %></h1>
+            <p><em><%= data.phonetic || '' %></em></p>
+
+        <% if (data.phonetics.find(p => p.audio)) { %>
+            <audio controls src="<%= data.phonetics.find(p => p.audio).audio %>"></audio>
+        <% } %>
+            <% data.meanings.forEach(meaning => { %>
+                <h3><%= meaning.partOfSpeech %></h3>
+                <ul>
+                    <% meaning.definitions.forEach(def => { %>
+                        <li>
+                            <%= def.definition %>
+                            <% if (def.example) { %>
+                                <div font-size: medium>Example: "<%= def.example %>"</div>
+                            <% } %>
+                        </li>
+                    <% }) %>
+                </ul>
+            <% }) %>
+        <% } %>
+        </div>
+    </div>
+</body>
+</html>
