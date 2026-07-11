@@ -101,8 +101,25 @@ p{
     font-size: 14px;
 }
 
-body > div > div:nth-child(1) > h1{
+.app-title{
     font-size:4rem;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    /* align-items: center; */
+    text-align: center;
+    word-break: break-word;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px; /* less padding on small screens */
+    }
+
+    .parent-container {
+        min-height: 100vh; /* fill the whole phone screen */
+        border-radius: 6px; /* no rounded corners on mobile, edge to edge */
+        border:#8b7e60 solid 3px;
+    }
+
+    .app-title {
+        font-size: 2 rem;
+    }
 }
