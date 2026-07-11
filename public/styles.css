@@ -88,6 +88,7 @@ ul{
     font-size: larger;
 
 }
+
 p{
     font-family:'Times New Roman', Times, serif;
     color: #262e5f;
@@ -102,10 +103,9 @@ p{
 }
 
 .app-title{
-    font-size:4rem;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    /* text-align: center; */
-    word-break: break-word;
+    font-size: 1.8rem; /* sweet spot between too big and too small */
+        font-weight: 800;
+        letter-spacing: 2px;
 }
 
 @media (max-width: 600px) {
@@ -119,7 +119,11 @@ p{
         border:#8b7e60 solid 3px;
     }
 
-    .app-title {
+   li {
+        font-size: 0.9rem;
+    }
+
+    h3 {  /* the noun/verb headings */
         font-size: 1rem;
     }
 }
